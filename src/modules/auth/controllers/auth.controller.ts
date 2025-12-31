@@ -1,43 +1,34 @@
 import { Router } from "express";
 import { AuthService } from "../services/auth.service";
-import { RegisterDto } from "../dto/register.dto";
-import { LoginDto } from "../dto/login.dto";
+import { RegisterDto, RegisterSchema } from "../dto/register.dto";
+import { LoginDto, LoginSchema } from "../dto/login.dto";
+import { validate } from "@shared/middlewares/validate.middleware";
 
 export const authRouter = Router();
 const service = new AuthService();
 
-authRouter.post("/register", async (req, res) => {
-  try {
-    const body = req.body as RegisterDto;
+authRouter.post("/register", validate(RegisterSchema), async (req, res) => {
+  const { email, password } = req.body;
+  const user = await service.register(email, password);
 
-    const user = await service.register(body.email, body.password);
-
-    res.status(201).json({
-      message: "User registered successfully",
-      user: {
-        id: user.id,
-        email: user.email,
-      },
-    });
-  } catch (err: any) {
-    res.status(400).json({ error: err.message });
-  }
+  res.status(201).json({
+    message: "User registered successfully",
+    user: {
+      id: user.id,
+      email: user.email,
+    },
+  });
 });
 
-authRouter.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body as LoginDto;
+authRouter.post("/login", validate(LoginSchema), async (req, res) => {
+  const { email, password } = req.body;
+  const user = await service.login(email, password);
 
-    const user = await service.login(email, password);
-
-    res.json({
-      message: "Login successful",
-      user: {
-        id: user.id,
-        email: user.email,
-      },
-    });
-  } catch (err: any) {
-    res.status(400).json({ error: err.message });
-  }
+  res.json({
+    message: "Login successful",
+    user: {
+      id: user.id,
+      email: user.email,
+    },
+  });
 });

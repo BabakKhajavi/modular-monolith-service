@@ -9,13 +9,12 @@
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "skipLibCheck": true,
-
     "baseUrl": "./src",
     "paths": {
       "@modules/*": ["modules/*"],
       "@shared/*": ["shared/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "src/shared/types/**/*.d.ts"],
   "exclude": ["node_modules", "dist"]
 }
