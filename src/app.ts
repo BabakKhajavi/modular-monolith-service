@@ -1,5 +1,5 @@
 import express from "express";
-import { registerAuthModule } from "@modules/auth";
+import { registerAuthModule } from "@modules/domains/auth";
 import { applySanitization } from "@shared/middlewares/sanitize.middleware";
 import { applySecurity } from "@shared/middlewares/security.middleware";
 import { errorHandler } from "@shared/middlewares/error.middleware";

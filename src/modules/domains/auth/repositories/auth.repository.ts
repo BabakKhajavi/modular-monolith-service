@@ -1,4 +1,4 @@
-import { prisma } from "../../../shared/db/prisma";
+import { prisma } from "../../../../shared/db/prisma";
 import type { User } from "@prisma/client";
 
 export class AuthRepository {
